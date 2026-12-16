@@ -1,0 +1,141 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Dodaj opremu",
+        "description": "Dodaj po jedan uređaj. Prvi naziv određuje trajni identifikator.",
+        "data": {
+          "name": "Naziv",
+          "kind": "Vrsta opreme"
+        }
+      },
+      "details": {
+        "title": "Postavke održavanja",
+        "description": "Za filter unesi vijek trajanja ili odaberi kumulativni vodomjer (m³ ili L) i kapacitet. Za tipku dopune soli unesi masu jedne dopune.",
+        "data": {
+          "model": "Model",
+          "meter": "Ukupno očitanje vodomjera",
+          "capacity_l": "Kapacitet (L)",
+          "days": "Vijek trajanja (dani)",
+          "bag_kg": "Masa dopune (kg)"
+        }
+      }
+    },
+    "error": {
+      "name": "Odaberi naziv duljine 1–64 znaka.",
+      "limit": "Unesi vijek trajanja, kapacitet ili oboje.",
+      "positive": "Upiši pozitivne vrijednosti ili isprazni polje.",
+      "days": "Upiši cijeli broj dana.",
+      "meter_pair": "Odaberi ukupno očitanje vodomjera i kapacitet. Za praćenje samo po starosti ostavi oba polja prazna."
+    },
+    "abort": {
+      "already_configured": "Oprema s tim identifikatorom već postoji."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Postavke održavanja",
+        "description": "Za filter unesi vijek trajanja ili odaberi kumulativni vodomjer (m³ ili L) i kapacitet. Za tipku dopune soli unesi masu jedne dopune.",
+        "data": {
+          "model": "Model",
+          "meter": "Ukupno očitanje vodomjera",
+          "capacity_l": "Kapacitet (L)",
+          "days": "Vijek trajanja (dani)",
+          "bag_kg": "Masa dopune (kg)"
+        }
+      }
+    },
+    "error": {
+      "name": "Odaberi naziv duljine 1–64 znaka.",
+      "limit": "Unesi vijek trajanja, kapacitet ili oboje.",
+      "positive": "Upiši pozitivne vrijednosti ili isprazni polje.",
+      "days": "Upiši cijeli broj dana.",
+      "meter_pair": "Odaberi ukupno očitanje vodomjera i kapacitet. Za praćenje samo po starosti ostavi oba polja prazna."
+    }
+  },
+  "selector": {
+    "kind": {
+      "options": {
+        "filter": "Filter",
+        "softener": "Omekšivač vode",
+        "equipment": "Ostala oprema"
+      }
+    }
+  },
+  "entity": {
+    "event": {
+      "maintenance": {
+        "name": "Održavanje",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "installed": "Ugradnja",
+              "replaced": "Zamjena",
+              "cleaned": "Čišćenje",
+              "inspected": "Pregled",
+              "serviced": "Servis",
+              "salt_refilled": "Dopuna soli"
+            }
+          }
+        }
+      }
+    },
+    "calendar": {
+      "history": {
+        "name": "Povijest održavanja"
+      }
+    },
+    "button": {
+      "replaced": {
+        "name": "Evidentiraj zamjenu (pritisni dvaput, 2–30 s)"
+      },
+      "salt_refilled": {
+        "name": "Evidentiraj dopunu soli (pritisni dvaput, 2–30 s)"
+      },
+      "serviced": {
+        "name": "Evidentiraj servis (pritisni dvaput, 2–30 s)"
+      }
+    }
+  },
+  "services": {
+    "record": {
+      "name": "Evidentiraj održavanje",
+      "description": "Spremi obavljeno održavanje.",
+      "fields": {
+        "equipment": {
+          "name": "ID opreme",
+          "description": "Prepiši atribut equipment sa senzora održavanja."
+        },
+        "action": {
+          "name": "Postupak"
+        },
+        "confirm": {
+          "name": "Potvrdi unos"
+        },
+        "meter_m3": {
+          "name": "Vodomjer u trenutku zamjene (m³)"
+        },
+        "note": {
+          "name": "Napomena"
+        },
+        "salt_kg": {
+          "name": "Dodana sol (kg)"
+        },
+        "occurred_at": {
+          "name": "Datum i vrijeme održavanja"
+        }
+      }
+    },
+    "history": {
+      "name": "Dohvati povijest održavanja",
+      "description": "Dohvati zapise kronološkim redom.",
+      "fields": {
+        "equipment": {
+          "name": "ID opreme",
+          "description": "Prepiši atribut equipment sa senzora održavanja."
+        }
+      }
+    }
+  }
+}

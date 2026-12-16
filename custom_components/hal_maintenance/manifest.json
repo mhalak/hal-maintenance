@@ -1,0 +1,11 @@
+{
+  "domain": "hal_maintenance",
+  "name": "HAL Maintenance",
+  "codeowners": [],
+  "config_flow": true,
+  "documentation": "https://github.com/mhalak/hal-maintenance",
+  "integration_type": "service",
+  "iot_class": "local_push",
+  "requirements": [],
+  "version": "0.1.0"
+}

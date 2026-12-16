@@ -1,0 +1,141 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Add equipment",
+        "description": "Add one item at a time. Its first name defines its permanent ID.",
+        "data": {
+          "name": "Name",
+          "kind": "Equipment type"
+        }
+      },
+      "details": {
+        "title": "Maintenance settings",
+        "description": "For filters, enter the rated lifetime or pair a cumulative meter (m³ or L) with capacity. For softeners, set a refill weight to enable the button.",
+        "data": {
+          "model": "Model",
+          "meter": "Cumulative meter",
+          "capacity_l": "Capacity (L)",
+          "days": "Lifetime (days)",
+          "bag_kg": "Refill weight (kg)"
+        }
+      }
+    },
+    "error": {
+      "name": "Choose a name with 1–64 letters or digits.",
+      "limit": "Set a lifetime, a capacity or both.",
+      "positive": "Use positive limits or clear the field.",
+      "days": "Use whole days.",
+      "meter_pair": "Set both the cumulative water meter and the capacity. Clear both to use age alone."
+    },
+    "abort": {
+      "already_configured": "This equipment ID is in use."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Maintenance settings",
+        "description": "For filters, enter the rated lifetime or pair a cumulative meter (m³ or L) with capacity. For softeners, set a refill weight to enable the button.",
+        "data": {
+          "model": "Model",
+          "meter": "Cumulative meter",
+          "capacity_l": "Capacity (L)",
+          "days": "Lifetime (days)",
+          "bag_kg": "Refill weight (kg)"
+        }
+      }
+    },
+    "error": {
+      "name": "Choose a name with 1–64 letters or digits.",
+      "limit": "Set a lifetime, a capacity or both.",
+      "positive": "Use positive limits or clear the field.",
+      "days": "Use whole days.",
+      "meter_pair": "Set both the cumulative water meter and the capacity. Clear both to use age alone."
+    }
+  },
+  "selector": {
+    "kind": {
+      "options": {
+        "filter": "Filter",
+        "softener": "Water softener",
+        "equipment": "Other equipment"
+      }
+    }
+  },
+  "entity": {
+    "event": {
+      "maintenance": {
+        "name": "Maintenance",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "installed": "Installed",
+              "replaced": "Replaced",
+              "cleaned": "Cleaned",
+              "inspected": "Inspected",
+              "serviced": "Serviced",
+              "salt_refilled": "Salt refilled"
+            }
+          }
+        }
+      }
+    },
+    "calendar": {
+      "history": {
+        "name": "Service history"
+      }
+    },
+    "button": {
+      "replaced": {
+        "name": "Record replacement (press twice, 2–30 s)"
+      },
+      "salt_refilled": {
+        "name": "Record refill (press twice, 2–30 s)"
+      },
+      "serviced": {
+        "name": "Record service (press twice, 2–30 s)"
+      }
+    }
+  },
+  "services": {
+    "record": {
+      "name": "Record maintenance",
+      "description": "Save one completed maintenance action.",
+      "fields": {
+        "equipment": {
+          "name": "Equipment ID",
+          "description": "Copy the equipment attribute of the maintenance sensor."
+        },
+        "action": {
+          "name": "Action"
+        },
+        "confirm": {
+          "name": "Confirm entry"
+        },
+        "meter_m3": {
+          "name": "Meter at service (m³)"
+        },
+        "note": {
+          "name": "Note"
+        },
+        "salt_kg": {
+          "name": "Added salt (kg)"
+        },
+        "occurred_at": {
+          "name": "Service date and time"
+        }
+      }
+    },
+    "history": {
+      "name": "Get service history",
+      "description": "Return records in chronological order.",
+      "fields": {
+        "equipment": {
+          "name": "Equipment ID",
+          "description": "Copy the equipment attribute of the maintenance sensor."
+        }
+      }
+    }
+  }
+}

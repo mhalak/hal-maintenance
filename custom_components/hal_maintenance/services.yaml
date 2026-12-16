@@ -1,0 +1,50 @@
+record:
+  fields:
+    equipment:
+      required: true
+      example: water_filter_1
+      selector:
+        text:
+    action:
+      required: true
+      selector:
+        select:
+          options:
+            - installed
+            - replaced
+            - cleaned
+            - inspected
+            - serviced
+            - salt_refilled
+    occurred_at:
+      selector:
+        datetime:
+    meter_m3:
+      selector:
+        number:
+          min: 0
+          step: any
+          mode: box
+          unit_of_measurement: m³
+    salt_kg:
+      selector:
+        number:
+          min: 0.001
+          step: any
+          mode: box
+          unit_of_measurement: kg
+    note:
+      selector:
+        text:
+    confirm:
+      required: true
+      default: false
+      selector:
+        boolean:
+history:
+  fields:
+    equipment:
+      required: true
+      example: water_filter_1
+      selector:
+        text:
